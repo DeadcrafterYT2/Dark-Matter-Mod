@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dark Matter Domain</title>
+    <meta
+      name="description"
+      content="Field guide for the Dark Matter Domain Minecraft mod: the star, stabilizer, and generator, taken from the mod source."
+    />
+    <link rel="icon" href="/textures/dark_matter_star.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@360;450;560;680&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+    <header class="top">
+      <a class="brand" href="#/">
+        <img src="/textures/dark_matter_star.png" alt="" width="32" height="32" />
+        <span>Dark Matter Domain</span>
+      </a>
+      <nav class="nav" aria-label="Guide">
+        <a href="#/" data-nav="catalog">Catalog</a>
+        <a href="#/generator" data-nav="generator">Generator</a>
+        <a href="#/source" data-nav="source">From the source</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Item names">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      </div>
+    </header>
+    <main id="app"></main>
+    <footer class="foot">
+      Names and numbers come from the Dark Matter Domain source in this repository. Recipes are not in that source.
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
