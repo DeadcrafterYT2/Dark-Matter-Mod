@@ -8,6 +8,7 @@ const state = {
   query: "",
   kind: "all",
   energy: 0,
+  stabilizers: 0,
   chat: "Right-click the generator to read its energy.",
 };
 
@@ -122,24 +123,28 @@ function entryView(id) {
 
 function generatorView() {
   const entry = ENTRIES.find((item) => item.id === "generator");
-  const pct = Math.round((state.energy / 10000) * 100);
+  const max = 100000;
+  const pct = Math.round((state.energy / max) * 100);
+  const output = 20 + state.stabilizers * 10;
   return `
     <p class="kicker">Block entity</p>
     <h1>${nameOf(entry)} readout</h1>
-    <p class="lede">In the game, a main-hand right-click asks the generator for its stored energy and prints one chat line. This page uses that same line.</p>
+    <p class="lede">The generator adds Forge Energy every tick. Touching stabilizers raise the output, and a Dark Matter Star can charge it in one use.</p>
     <section class="machine" style="margin-top:1.2rem">
       <button class="block-hit" id="use-generator" type="button">
         <img class="pixel" src="${entry.texture}" alt="Right-click the Dark Matter Generator" width="148" height="148" />
       </button>
       <div class="panel">
         <h2>Stored energy</h2>
-        <p>The block entity starts at 0. The maximum written in the source is 10000. Nothing in the current code adds energy.</p>
+        <p>Base output is 20 FE/tick. Each touching stabilizer adds 10 FE/tick. Default storage is 100000 FE.</p>
         <div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div>
-        <p>${state.energy} / 10000</p>
+        <p>${state.energy} / ${max} FE · ${output} FE/tick · ${state.stabilizers} stabilizers</p>
         <div class="chat" id="chat" role="status">${escapeHtml(state.chat)}</div>
         <div class="actions">
           <button class="primary" type="button" id="use-generator-btn">Right-click</button>
-          <button class="ghost" type="button" id="missing-entity">Simulate a missing block entity</button>
+          <button class="ghost" type="button" id="run-tick">Run one tick</button>
+          <button class="ghost" type="button" id="add-stabilizer">Add a touching stabilizer</button>
+          <button class="ghost" type="button" id="use-star">Use a Dark Matter Star</button>
         </div>
       </div>
     </section>
@@ -212,14 +217,45 @@ function bind() {
     });
   });
 
-  const use = () => {
-    state.chat = `Dark Matter Generator - Energie: ${state.energy}`;
+  const status = () => {
+    state.chat =
+      state.lang === "de"
+        ? `Dunkle-Materie-Generator: ${state.energy} / 100000 FE (${state.stabilizers} Stabilisatoren)`
+        : `Dark Matter Generator: ${state.energy} / 100000 FE (${state.stabilizers} stabilizers)`;
     render();
   };
-  document.querySelector("#use-generator")?.addEventListener("click", use);
-  document.querySelector("#use-generator-btn")?.addEventListener("click", use);
-  document.querySelector("#missing-entity")?.addEventListener("click", () => {
-    state.chat = "Generator block entity nicht gefunden";
+  document.querySelector("#use-generator")?.addEventListener("click", status);
+  document.querySelector("#use-generator-btn")?.addEventListener("click", status);
+  document.querySelector("#run-tick")?.addEventListener("click", () => {
+    const output = 20 + state.stabilizers * 10;
+    state.energy = Math.min(100000, state.energy + output);
+    state.chat =
+      state.lang === "de"
+        ? `Ein Tick hat ${output} FE erzeugt.`
+        : `One tick produced ${output} FE.`;
+    render();
+  });
+  document.querySelector("#add-stabilizer")?.addEventListener("click", () => {
+    if (state.stabilizers < 6) state.stabilizers += 1;
+    state.chat =
+      state.lang === "de"
+        ? `${state.stabilizers} Stabilisatoren berühren den Generator.`
+        : `${state.stabilizers} stabilizers are touching the generator.`;
+    render();
+  });
+  document.querySelector("#use-star")?.addEventListener("click", () => {
+    if (state.energy >= 100000) {
+      state.chat =
+        state.lang === "de"
+          ? "Der Dunkle-Materie-Generator ist bereits voll."
+          : "The Dark Matter Generator is already full.";
+    } else {
+      state.energy = Math.min(100000, state.energy + 5000);
+      state.chat =
+        state.lang === "de"
+          ? `Der Dunkle-Materie-Stern hat den Generator auf ${state.energy} / 100000 FE aufgeladen.`
+          : `The Dark Matter Star charged the generator to ${state.energy} / 100000 FE.`;
+    }
     render();
   });
 }

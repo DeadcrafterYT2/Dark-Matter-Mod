@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "darkmattermod:block/dark_matter_stabilizer"
+    }
+  }
+}

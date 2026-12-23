@@ -1,0 +1,12 @@
+{
+  "item.darkmattermod.dark_matter_star": "Dark Matter Star",
+  "block.darkmattermod.dark_matter_generator": "Dark Matter Generator",
+  "block.darkmattermod.dark_matter_stabilizer": "Dark Matter Stabilizer",
+  "tooltip.darkmattermod.dark_matter_star": "Use on a Dark Matter Generator to charge it.",
+  "tooltip.darkmattermod.dark_matter_generator": "Produces Forge Energy. Touching stabilizers increase the output.",
+  "tooltip.darkmattermod.dark_matter_stabilizer": "Place next to a Dark Matter Generator to raise its output.",
+  "message.darkmattermod.generator_status": "Dark Matter Generator: %s / %s FE (%s stabilizers)",
+  "message.darkmattermod.generator_charged": "The Dark Matter Star charged the generator to %s / %s FE.",
+  "message.darkmattermod.generator_full": "The Dark Matter Generator is already full.",
+  "message.darkmattermod.generator_missing": "This Dark Matter Generator has no energy storage."
+}
