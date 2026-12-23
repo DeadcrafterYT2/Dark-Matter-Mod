@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "darkmattermod:block/dark_matter_stabilizer"
+  }
+}

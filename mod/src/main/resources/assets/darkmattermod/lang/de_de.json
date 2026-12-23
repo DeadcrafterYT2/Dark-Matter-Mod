@@ -1,0 +1,12 @@
+{
+  "item.darkmattermod.dark_matter_star": "Dunkle-Materie-Stern",
+  "block.darkmattermod.dark_matter_generator": "Dunkle-Materie-Generator",
+  "block.darkmattermod.dark_matter_stabilizer": "Dunkle-Materie-Stabilisator",
+  "tooltip.darkmattermod.dark_matter_star": "Benutze ihn an einem Dunkle-Materie-Generator, um ihn aufzuladen.",
+  "tooltip.darkmattermod.dark_matter_generator": "Erzeugt Forge Energy. Angrenzende Stabilisatoren erhöhen die Leistung.",
+  "tooltip.darkmattermod.dark_matter_stabilizer": "Platziere ihn neben einem Dunkle-Materie-Generator, um dessen Leistung zu erhöhen.",
+  "message.darkmattermod.generator_status": "Dunkle-Materie-Generator: %s / %s FE (%s Stabilisatoren)",
+  "message.darkmattermod.generator_charged": "Der Dunkle-Materie-Stern hat den Generator auf %s / %s FE aufgeladen.",
+  "message.darkmattermod.generator_full": "Der Dunkle-Materie-Generator ist bereits voll.",
+  "message.darkmattermod.generator_missing": "Dieser Dunkle-Materie-Generator hat keinen Energiespeicher."
+}

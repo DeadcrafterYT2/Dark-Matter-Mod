@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "darkmattermod:dark_matter_generator",
+    "darkmattermod:dark_matter_stabilizer"
+  ]
+}

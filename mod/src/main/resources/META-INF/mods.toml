@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[mods]]
+modId = "darkmattermod"
+version = "1.1.0"
+displayName = "Dark Matter Domain"
+description = "Adds dark matter technology to Minecraft. Generators produce Forge Energy, and stabilizers raise their output."
+authors = "Dark Matter Domain"
+
+[[dependencies.darkmattermod]]
+modId = "forge"
+mandatory = true
+versionRange = "[47.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.darkmattermod]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.21)"
+ordering = "NONE"
+side = "BOTH"
